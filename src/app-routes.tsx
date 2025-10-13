@@ -1,12 +1,18 @@
 import React from "react";
 import { Suspense } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import {  Route, Routes } from "react-router-dom";
 
-import App from "./App";
 import { appRoutesObj } from "./app.paths";
+import UserStoryTaskBoard from "./components/admin/userStory/UserStoryTaskBoard";
+import ProjectsContainer from "./containers/admin/project/ProjectContainer";
+import ProjectSprintsContainer from "./containers/admin/project/SprintContainer";
+import UserStoriesContainer from "./containers/admin/user_story/userStoryContainer";
+import LoginPage from "./pages/admin/auth/login-page";
+import ProjectPage from "./pages/admin/project/project-page";
 
 const ExamplePage = React.lazy(() => import("./pages/user/example-page"));
 const NotFoundPage = React.lazy(() => import("./pages/404"));
+const AnnouncmentPage = React.lazy(() => import ('./pages/admin/announcment/announcment-page'))
 
 const withSuspense = (WrappedComponent: JSX.Element) => {
   return (
@@ -23,13 +29,8 @@ export function AppRouting() {
     <Suspense
       fallback={<div className="text-primary-200 pt-10">Loading...</div>}
     >
-      <BrowserRouter>
         <Routes>
-          <Route
-            key="homepage"
-            path={appRoutesObj.getBasePath()}
-            element={withSuspense(<App />)}
-          />
+          
 
           <Route
             key="examplePage"
@@ -42,8 +43,42 @@ export function AppRouting() {
             path="*"
             element={withSuspense(<NotFoundPage />)}
           />
+
+
+        <Route
+          key="loginPage"
+          path={appRoutesObj.getLoginPath()}
+          element={withSuspense(<LoginPage />)}
+        />
+
+        <Route
+          key="projectPage"
+          path={appRoutesObj.getProjectPath()}
+          element={withSuspense(<ProjectPage />)}
+        />
+
+<Route
+          key="announcmentPage"
+          path={appRoutesObj.getAnnouncmentPath()}
+          element={withSuspense(<AnnouncmentPage />)}
+        />
+        
+
+        
+        <Route path="/projects" element={<ProjectsContainer />} />
+      <Route path="/projects/:roomId" element={<ProjectSprintsContainer />} />
+      
+      <Route
+  path="/projects/:roomId/sprints/:sprintId/user-stories"
+  element={<UserStoriesContainer />}
+/>
+<Route
+  path="/projects/:roomId/sprints/:sprintId/user-stories/:userStoryId/tasks"
+  element={<UserStoryTaskBoard />}
+/>
+
         </Routes>
-      </BrowserRouter>
+
     </Suspense>
   );
 }

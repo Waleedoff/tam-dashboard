@@ -1,5 +1,19 @@
+import './App.css';
+
+import { AppRouting } from './app-routes';
+import Header from './components/user/header';
+
 function App() {
-  return <div className="w-full"></div>;
+  return (
+    <>
+      <Header />
+      <main>
+        <div className="flex min-h-[80vh] flex-col justify-start">
+          <AppRouting />
+        </div>
+      </main>
+    </>
+  );
 }
 
 export default App;

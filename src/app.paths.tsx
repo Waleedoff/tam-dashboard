@@ -24,6 +24,23 @@ class AppRoutes {
   getBasePath(): string {
     return "/";
   }
+  getLoginPath(): string {
+    return '/login';
+  }
+
+  getAnnouncmentPath(): string {
+    return '/Announcment';
+  }
+
+
+  getProjectPath(): string {
+    return '/projects';
+  }
+
+
+  getHomePath(): string {
+    return '/home';
+  }
 
   getExamplePagePath(): string {
     return `/address/:addressId/view`;
